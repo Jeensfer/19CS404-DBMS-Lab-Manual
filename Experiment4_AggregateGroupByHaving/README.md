@@ -38,123 +38,350 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+-- Write a SQL query to Retrieve the medications with dosages equal to the lowest dosage
+
+Table Name: Medications (attributes: medication_id, medication_name, dosage)
+<img width="741" height="170" alt="image" src="https://github.com/user-attachments/assets/e871d2e2-5498-4ab7-8542-52268588d07c" />
 
 ```sql
--- Paste your SQL code below for Question 1
+--
+SELECT medication_id, medication_name, dosage
+FROM Medications
+WHERE dosage = (SELECT MIN(dosage) FROM Medications);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="618" height="273" alt="image" src="https://github.com/user-attachments/assets/caeba940-1273-48ed-b439-77a3fe9b7dd6" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is EQUAL TO $1500.
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
 
 ```sql
--- Paste your SQL code below for Question 2
+--
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY = 1500;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- From the following tables, write a SQL query to find all the orders issued by the salesman 'Paul Adam'. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
+
+orders table
+
+name             type
+---------------  --------
+order_no         int
+purch_amt        real
+order_date       text
+customer_id      int
+salesman_id      int
 
 ```sql
--- Paste your SQL code below for Question 3
+-- 
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM salesman
+    WHERE name = 'Paul Adam'
+);
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+<img width="888" height="260" alt="image" src="https://github.com/user-attachments/assets/fa9c88fa-d5da-40b7-91c2-ca5b45f384e0" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi and age below 30
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
 
 ```sql
--- Paste your SQL code below for Question 4
+-- 
+SELECT ID, NAME, AGE, ADDRESS, SALARY
+FROM CUSTOMERS
+WHERE ADDRESS = 'Delhi' AND AGE < 30
+ORDER BY ID;
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+<img width="858" height="220" alt="image" src="https://github.com/user-attachments/assets/8d53b62e-1146-440e-8d14-6445809c6555" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- From the following tables, write a SQL query to determine the commission of the salespeople in Paris. Return commission.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
+
+customer table
+
+name         type
+-----------  ----------
+customer_id  int
+cust_name    text
+city         text
+grade        int
+salesman_id  int
 
 ```sql
--- Paste your SQL code below for Question 5
+--
+SELECT commission
+FROM salesman
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM customer
+    WHERE city = 'Paris'
+);
 ```
 
 **Output:**
 
-![Output5](output.png)
+
+<img width="240" height="191" alt="image" src="https://github.com/user-attachments/assets/924a18c6-01b1-4e39-a58b-e6680d14cc62" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
+
+customer table
+
+name         type
+-----------  ----------
+customer_id  int
+cust_name    text
+city         text
+grade        int
+salesman_id  int
 
 ```sql
--- Paste your SQL code below for Question 6
+-- 
+SELECT *
+FROM customer
+WHERE customer_id = (
+    SELECT salesman_id - 2001
+    FROM salesman
+    WHERE name = 'Mc Lyon'
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+
+<img width="902" height="202" alt="image" src="https://github.com/user-attachments/assets/cbec60a6-5554-4c95-be58-87620e6e094b" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+--From the following tables, write a SQL query to find all the orders generated in New York city. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+SALESMAN TABLE
+
+name               type
+-----------        ----------
+salesman_id  numeric(5)
+name             varchar(30)
+city                 varchar(15)
+commission   decimal(5,2)
+
+ORDERS TABLE
+
+name            type
+----------      ----------
+ord_no          int
+purch_amt    real
+ord_date       text
+customer_id  int
+salesman_id  int
 
 ```sql
--- Paste your SQL code below for Question 7
+--
+SELECT 
+    o.ord_no, 
+    o.purch_amt, 
+    o.ord_date, 
+    o.customer_id, 
+    o.salesman_id
+FROM orders o
+INNER JOIN salesman s ON o.salesman_id = s.salesman_id
+WHERE s.city = 'New York';
 ```
 
 **Output:**
 
-![Output7](output.png)
+
+<img width="894" height="305" alt="image" src="https://github.com/user-attachments/assets/e1667895-a480-4c99-a876-ee402a41f194" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $4500.
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
+
+
 
 ```sql
--- Paste your SQL code below for Question 8
+-- 
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 4500;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+<img width="865" height="266" alt="image" src="https://github.com/user-attachments/assets/a2569f27-be51-482b-bced-7e32917d3b4a" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- From the following tables write a SQL query to find all orders generated by New York-based salespeople. Return ord_no, purch_amt, ord_date, customer_id, salesman_id.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
+
+orders table
+
+name             type
+---------------  --------
+order_no         int
+purch_amt        real
+order_date       text
+customer_id      int
+salesman_id      int
 
 ```sql
--- Paste your SQL code below for Question 9
+--
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM salesman
+    WHERE city = 'New York'
+);
 ```
 
 **Output:**
 
-![Output9](output.png)
+
+<img width="890" height="295" alt="image" src="https://github.com/user-attachments/assets/9a6d0fce-1300-426b-bcc4-a413f948feae" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+-- Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $1500.
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
 
 ```sql
--- Paste your SQL code below for Question 10
+--
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 1500
+ORDER BY ID;
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+<img width="866" height="397" alt="image" src="https://github.com/user-attachments/assets/6b293516-fc02-4c48-bfa1-d0556f9a4662" />
+
 
 
 ## RESULT
