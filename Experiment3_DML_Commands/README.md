@@ -54,7 +54,8 @@ Sample table:Doctors Table
 
 
 ```sql
--- SELECT specialty,count(*) AS TotalDocto from Doctors
+--
+SELECT specialty,count(*) AS TotalDocto from Doctors
 GROUP BY Specialty;
 ```
 
@@ -72,7 +73,8 @@ Sample table:MedicalRecords Table
 
 
 ```sql
--- select PatientID, COUNT(*) AS TotalRecords FROM MedicalRecords
+--
+select PatientID, COUNT(*) AS TotalRecords FROM MedicalRecords
 GROUP BY PatientID;
 ```
 
@@ -90,7 +92,8 @@ Sample table: Patients Table
 
 
 ```sql
--- SELECT Address, count(*) AS TotalPatients FROM Patients
+--
+SELECT Address, count(*) AS TotalPatients FROM Patients
 GROUP BY Address;
 ```
 
@@ -116,7 +119,8 @@ customer_id |   cust_name    |    city    | grade | salesman_id
         3005 | Graham Zusi    | California |   200 |        5002
 
 ```sql
--- select COUNT(*) AS COUNT FROM Customer;
+--
+select COUNT(*) AS COUNT FROM Customer;
 ```
 
 **Output:**
@@ -139,7 +143,8 @@ city        TEXT
 income      INTEGER
 
 ```sql
---SELECT name, max(income) FROM employee
+--
+SELECT name, max(income) FROM employee
 WHERE city = 'California';
 ```
 
@@ -165,7 +170,8 @@ inventory   INTEGER
 price       REAL
 
 ```sql
--- SELECT SUM(inventory) AS total FROM fruits
+--
+SELECT SUM(inventory) AS total FROM fruits
 WHERE unit = 'LB';
 ```
 
@@ -191,7 +197,8 @@ ord_no      purch_amt   ord_date    customer_id  salesman_id
 70002       65.26       2012-10-05  3002         5001
 
 ```sql
--- SELECT MIN(purch_amt) AS MINIMUM FROM orders;
+--
+SELECT MIN(purch_amt) AS MINIMUM FROM orders;
 ```
 
 **Output:**
@@ -208,7 +215,8 @@ Sample table: customer1
 
 
 ```sql
--- SELECT address, SUM(salary) FROM customer1
+--
+SELECT address, SUM(salary) FROM customer1
 GROUP BY address HAVING SUM(salary)>2000;
 ```
 
@@ -226,7 +234,8 @@ Sample table: employee
 
 
 ```sql
--- SELECT age, MIN(Income) AS Income FROM employee
+--
+SELECT age, MIN(Income) AS Income FROM employee
 GROUP BY age 
 HAVING MIN(Income)<1000000;
 ```
@@ -245,7 +254,8 @@ Sample table: employee
 
 
 ```sql
--- SELECT age, SUM(income) FROM employee
+--
+SELECT age, SUM(income) FROM employee
 GROUP BY age
 HAVING SUM(income)>1000000;
 ```
